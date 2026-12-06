@@ -80,15 +80,15 @@ ul { list-style: none; }
   letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.25s;
 }
 .nav-links a:hover { color: var(--ink); }
-.nav-cta {
+.nav-links a.nav-cta {
   display: inline-flex; align-items: center; gap: 8px;
-  background: var(--accent-dim); color: #fff; padding: 10px 22px;
-  border-radius: var(--radius); font-size: 13px; font-weight: 600;
+  background: var(--accent-dim); color: #FFE45C; padding: 10px 22px;
+  border-radius: var(--radius); font-size: 13px; font-weight: 700;
   letter-spacing: 0.03em; text-transform: uppercase;
   transition: transform 0.2s var(--ease), box-shadow 0.3s;
 }
-.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(29,155,240,0.25); }
-.nav-cta:active { transform: translateY(0); }
+.nav-links a.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(29,155,240,0.25); }
+.nav-links a.nav-cta:active { transform: translateY(0); }
 .nav-toggle { display: none; flex-direction: column; gap: 5px; padding: 4px; }
 .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); transition: transform 0.3s, opacity 0.3s; }
 .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -168,7 +168,7 @@ ul { list-style: none; }
 }
 .btn-primary {
   display: inline-flex; align-items: center; gap: 10px;
-  background: var(--accent-dim); color: #fff; padding: 15px 30px;
+  background: var(--accent-dim); color: #FFE45C; padding: 15px 30px;
   border-radius: var(--radius); font-size: 15px; font-weight: 600;
   transition: transform 0.2s var(--ease), box-shadow 0.3s;
 }
@@ -853,20 +853,20 @@ ul { list-style: none; }
   <div class="wrap">
     <div class="numbers-inner reveal">
       <div class="number-cell">
-        <div class="number-value">10+</div>
-        <div class="number-label">Anos de código</div>
+        <div class="number-value">Uma década</div>
+        <div class="number-label">de código em produção</div>
       </div>
       <div class="number-cell">
-        <div class="number-value">2</div>
-        <div class="number-label">Produtos operando</div>
+        <div class="number-value">Sempre no ar</div>
+        <div class="number-label">sistemas operando</div>
       </div>
       <div class="number-cell">
-        <div class="number-value">15+</div>
-        <div class="number-label">Sites entregues</div>
+        <div class="number-value">Sob medida</div>
+        <div class="number-label">sites entregues</div>
       </div>
       <div class="number-cell">
-        <div class="number-value">23+</div>
-        <div class="number-label">Deploys no ar</div>
+        <div class="number-value">Sem drama</div>
+        <div class="number-label">deploy contínuo</div>
       </div>
     </div>
   </div>
@@ -889,10 +889,10 @@ ul { list-style: none; }
             jairosouza67@gmail.com
             <span>Email</span>
           </a>
-          <a href="https://github.com/jairosouza67" target="_blank" rel="noopener" class="contact-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.28 1.15-.28 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-            github.com/jairosouza67
-            <span>GitHub</span>
+          <a href="https://wa.me/5573988992794" target="_blank" rel="noopener" class="contact-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            (73) 98899-2794
+            <span>WhatsApp</span>
           </a>
           <a href="https://linkedin.com/in/jairosouza67" target="_blank" rel="noopener" class="contact-link">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
@@ -936,7 +936,7 @@ ul { list-style: none; }
   <div class="wrap footer-inner">
     <div class="footer-copy"><span class="footer-brand"><img src="assets/logo-techmigs.png" alt="TechMigs" height="30"></span><br>&copy; 2025 Jairo Souza. Construído à mão, sem templates.</div>
     <div class="footer-links">
-      <a href="https://github.com/jairosouza67" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://wa.me/5573988992794" target="_blank" rel="noopener">WhatsApp</a>
       <a href="https://linkedin.com/in/jairosouza67" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://t.me/jairosouza67" target="_blank" rel="noopener">Telegram</a>
     </div>
