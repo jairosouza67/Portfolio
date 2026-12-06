@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jairo Souza — Desenvolvedor Full Stack</title>
+<title>TechMigs · Jairo Souza — Desenvolvedor Full Stack</title>
 <meta name="description" content="Mais de 10 anos construindo software que roda. Full stack: React, Node.js, Python, PostgreSQL, Supabase, Docker. De Vitória da Conquista, Bahia.">
 <meta name="page-type" content="service">
 <meta name="site-kind" content="other">
 <meta name="theme-color" content="#0A0A0B">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='24' font-size='24' fill='%23E8872A'>JS</text></svg>">
+<link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<meta property="og:image" content="https://techmigs.com/assets/logo-techmigs.png">
 <style>
 /* ─── Tokens ─── */
 :root {
@@ -19,9 +22,9 @@
   --ink: #E8E4DF;
   --ink-2: #A09A92;
   --ink-3: #6B6560;
-  --accent: #E8872A;
-  --accent-dim: #C06A1A;
-  --accent-glow: rgba(232,135,42,0.12);
+  --accent: #1D9BF0;
+  --accent-dim: #0B6BC0;
+  --accent-glow: rgba(29,155,240,0.12);
   --border: #2A2A2E;
   --border-2: #1F1F22;
   --radius: 10px;
@@ -50,7 +53,7 @@ ul { list-style: none; }
 
 .skip-link {
   position: absolute; top: -100%; left: 16px; z-index: 1000;
-  background: var(--accent); color: #fff; padding: 10px 18px;
+  background: var(--accent-dim); color: #fff; padding: 10px 18px;
   border-radius: var(--radius); font-weight: 600; font-size: 14px;
 }
 .skip-link:focus { top: 16px; }
@@ -68,10 +71,8 @@ ul { list-style: none; }
   transition: border-color 0.4s;
 }
 .nav.scrolled { border-bottom-color: var(--border-2); }
-.nav-brand {
-  font-family: var(--font-display); font-size: 20px; font-weight: 700;
-  letter-spacing: -0.02em; color: var(--ink);
-}
+.nav-brand { display: inline-flex; align-items: center; }
+.nav-brand img { height: 38px; width: auto; }
 .nav-brand span { color: var(--accent); }
 .nav-links { display: flex; gap: 32px; align-items: center; }
 .nav-links a {
@@ -81,12 +82,12 @@ ul { list-style: none; }
 .nav-links a:hover { color: var(--ink); }
 .nav-cta {
   display: inline-flex; align-items: center; gap: 8px;
-  background: var(--accent); color: #fff; padding: 10px 22px;
+  background: var(--accent-dim); color: #fff; padding: 10px 22px;
   border-radius: var(--radius); font-size: 13px; font-weight: 600;
   letter-spacing: 0.03em; text-transform: uppercase;
   transition: transform 0.2s var(--ease), box-shadow 0.3s;
 }
-.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(232,135,42,0.25); }
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(29,155,240,0.25); }
 .nav-cta:active { transform: translateY(0); }
 .nav-toggle { display: none; flex-direction: column; gap: 5px; padding: 4px; }
 .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); transition: transform 0.3s, opacity 0.3s; }
@@ -114,8 +115,8 @@ ul { list-style: none; }
 .hero-bg::before {
   content: ''; position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232,135,42,0.06) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(232,135,42,0.04) 0%, transparent 50%);
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(29,155,240,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(29,155,240,0.04) 0%, transparent 50%);
 }
 .hero-grid {
   position: absolute; inset: 0;
@@ -167,11 +168,11 @@ ul { list-style: none; }
 }
 .btn-primary {
   display: inline-flex; align-items: center; gap: 10px;
-  background: var(--accent); color: #fff; padding: 15px 30px;
+  background: var(--accent-dim); color: #fff; padding: 15px 30px;
   border-radius: var(--radius); font-size: 15px; font-weight: 600;
   transition: transform 0.2s var(--ease), box-shadow 0.3s;
 }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(232,135,42,0.3); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(29,155,240,0.3); }
 .btn-primary:active { transform: translateY(0); }
 .btn-primary svg { transition: transform 0.2s; }
 .btn-primary:hover svg { transform: translateX(3px); }
@@ -193,13 +194,13 @@ ul { list-style: none; }
   width: 480px; height: 480px; object-fit: cover;
   border-radius: 50%;
   border: 2px solid var(--border);
-  box-shadow: 0 0 80px rgba(232,135,42,0.08);
+  box-shadow: 0 0 80px rgba(29,155,240,0.08);
   transition: box-shadow 0.5s;
 }
-.hero-photo:hover img { box-shadow: 0 0 120px rgba(232,135,42,0.15); }
+.hero-photo:hover img { box-shadow: 0 0 120px rgba(29,155,240,0.15); }
 .hero-photo-ring {
   position: absolute; inset: -12px; border-radius: 50%;
-  border: 1px solid rgba(232,135,42,0.15);
+  border: 1px solid rgba(29,155,240,0.15);
   pointer-events: none;
 }
 
@@ -295,7 +296,7 @@ ul { list-style: none; }
 .service-icon {
   width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
   border-radius: var(--radius); background: var(--accent-glow);
-  border: 1px solid rgba(232,135,42,0.15);
+  border: 1px solid rgba(29,155,240,0.15);
 }
 .service-icon svg { width: 22px; height: 22px; color: var(--accent); }
 .service-title { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
@@ -355,7 +356,7 @@ ul { list-style: none; }
 .contact { background: var(--bg); position: relative; overflow: hidden; }
 .contact::before {
   content: ''; position: absolute; inset: 0;
-  background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(232,135,42,0.05) 0%, transparent 60%);
+  background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(29,155,240,0.05) 0%, transparent 60%);
 }
 .contact .wrap { position: relative; z-index: 1; }
 .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
@@ -388,16 +389,17 @@ ul { list-style: none; }
 .contact-form textarea { min-height: 120px; resize: vertical; }
 .contact-form button[type="submit"] {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  background: var(--accent); color: #fff; padding: 14px 28px;
+  background: var(--accent-dim); color: #fff; padding: 14px 28px;
   border-radius: var(--radius); font-size: 14px; font-weight: 600;
   text-transform: uppercase; letter-spacing: 0.04em;
   transition: transform 0.2s, box-shadow 0.3s; align-self: flex-start;
 }
-.contact-form button[type="submit"]:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,135,42,0.25); }
+.contact-form button[type="submit"]:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(29,155,240,0.25); }
 
 /* ─── Footer ─── */
 .footer { background: var(--surface); border-top: 1px solid var(--border-2); padding: 40px 0; }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-brand img { height: 30px; width: auto; }
 .footer-copy { font-size: 13px; color: var(--ink-3); }
 .footer-links { display: flex; gap: 24px; }
 .footer-links a { font-size: 13px; color: var(--ink-3); transition: color 0.25s; }
@@ -474,7 +476,7 @@ ul { list-style: none; }
 
 <!-- Navigation -->
 <nav class="nav" id="nav" role="navigation" aria-label="Principal">
-  <a href="#" class="nav-brand">JS<span>.</span></a>
+  <a href="#" class="nav-brand" aria-label="TechMigs — início"><img src="assets/logo-techmigs.png" alt="TechMigs" height="38"></a>
   <div class="nav-links">
     <a href="#projetos">Projetos</a>
     <a href="#sobre">Sobre</a>
@@ -932,7 +934,7 @@ ul { list-style: none; }
 
 <footer class="footer" role="contentinfo">
   <div class="wrap footer-inner">
-    <div class="footer-copy">&copy; 2025 Jairo Souza. Construído à mão, sem templates.</div>
+    <div class="footer-copy"><span class="footer-brand"><img src="assets/logo-techmigs.png" alt="TechMigs" height="30"></span><br>&copy; 2025 Jairo Souza. Construído à mão, sem templates.</div>
     <div class="footer-links">
       <a href="https://github.com/jairosouza67" target="_blank" rel="noopener">GitHub</a>
       <a href="https://linkedin.com/in/jairosouza67" target="_blank" rel="noopener">LinkedIn</a>
