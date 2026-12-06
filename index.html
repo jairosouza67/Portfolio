@@ -468,6 +468,24 @@ ul { list-style: none; }
   .projects-grid { gap: 16px; }
   .featured-grid { gap: 14px; }
 }
+/* ─── Galeria modal ─── */
+.shot-modal[hidden] { display: none; }
+.shot-modal { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.shot-backdrop { position: absolute; inset: 0; background: rgba(5,5,6,0.88); backdrop-filter: blur(8px); }
+.shot-box { position: relative; width: 100%; max-width: 1024px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.shot-img { display: block; width: 100%; max-height: 72vh; object-fit: contain; background: #000; }
+.shot-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; font-size: 13px; color: var(--ink-2); }
+.shot-count { font-family: var(--font-mono); color: var(--ink-3); white-space: nowrap; }
+.shot-close, .shot-prev, .shot-next { position: absolute; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(10,10,11,0.72); border: 1px solid var(--border); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.shot-close { top: 12px; right: 12px; }
+.shot-prev { left: 12px; top: 44%; }
+.shot-next { right: 12px; top: 44%; }
+.shot-close:hover, .shot-prev:hover, .shot-next:hover { border-color: var(--accent); background: rgba(29,155,240,0.28); }
+@media (max-width: 640px) {
+  .shot-modal { padding: 12px; }
+  .shot-img { max-height: 58vh; }
+  .shot-prev { left: 6px; } .shot-next { right: 6px; }
+}
 </style>
 </head>
 <body>
@@ -541,28 +559,28 @@ ul { list-style: none; }
       </p>
     </div>
     <div class="featured-grid reveal">
-      <div class="featured-card" tabindex="0" aria-label="Aromatizzar — Velas artesanais">
+      <div class="featured-card" tabindex="0" aria-label="Aromatizzar — Velas artesanais" data-gallery="shots/01-aromatizzar.jpg|shots/01-aromatizzar-home.jpg|shots/01-aromatizzar-mobile.jpg">
         <img class="featured-card-img" src="shots/01-aromatizzar.jpg" alt="Aromatizzar" loading="lazy">
         <div class="featured-card-info">
           <div class="featured-card-name">Aromatizzar</div>
           <div class="featured-card-cat">Velas artesanais & difusores</div>
         </div>
       </div>
-      <div class="featured-card" tabindex="0" aria-label="Doane Ribeiro — Salão de beleza">
+      <div class="featured-card" tabindex="0" aria-label="Doane Ribeiro — Salão de beleza" data-gallery="shots/02-doane-ribeiro.jpg|shots/02-doane-ribeiro-home.jpg|shots/02-doane-ribeiro-mobile.jpg">
         <img class="featured-card-img" src="shots/02-doane-ribeiro.jpg" alt="Doane Ribeiro" loading="lazy">
         <div class="featured-card-info">
           <div class="featured-card-name">Doane Ribeiro</div>
           <div class="featured-card-cat">Salão de beleza & terapia capilar</div>
         </div>
       </div>
-      <div class="featured-card" tabindex="0" aria-label="Fluentoria — Plataforma de bem-estar">
+      <div class="featured-card" tabindex="0" aria-label="Fluentoria — Plataforma de bem-estar" data-gallery="shots/10-fluentoria-aluno.jpg|shots/10-fluentoria-lp-home.jpg|shots/10-fluentoria-lp-mobile.jpg">
         <img class="featured-card-img" src="shots/10-fluentoria-aluno.jpg" alt="Fluentoria" loading="lazy">
         <div class="featured-card-info">
           <div class="featured-card-name">Fluentoria</div>
           <div class="featured-card-cat">Plataforma · bem-estar & meditação</div>
         </div>
       </div>
-      <div class="featured-card" tabindex="0" aria-label="Oxente Car — Concessionária">
+      <div class="featured-card" tabindex="0" aria-label="Oxente Car — Concessionária" data-gallery="shots/06-oxente-car.jpg|shots/06-oxente-car-home.jpg|shots/06-oxente-car-mobile.jpg">
         <img class="featured-card-img" src="shots/06-oxente-car.jpg" alt="Oxente Car" loading="lazy">
         <div class="featured-card-info">
           <div class="featured-card-name">Oxente Car</div>
@@ -698,7 +716,7 @@ ul { list-style: none; }
     </div>
     <div class="projects-grid reveal">
 
-      <article class="project-card" tabindex="0" aria-label="Aromatizzar — Velas artesanais">
+      <article class="project-card" tabindex="0" aria-label="Aromatizzar — Velas artesanais" data-gallery="shots/01-aromatizzar.jpg|shots/01-aromatizzar-home.jpg|shots/01-aromatizzar-mobile.jpg">
         <img class="project-img" src="shots/01-aromatizzar.jpg" alt="Aromatizzar — Velas artesanais e difusores" loading="lazy">
         <div class="project-info">
           <div class="project-meta">
@@ -709,7 +727,7 @@ ul { list-style: none; }
         </div>
       </article>
 
-      <article class="project-card" tabindex="0" aria-label="Doane Ribeiro — Salão de beleza">
+      <article class="project-card" tabindex="0" aria-label="Doane Ribeiro — Salão de beleza" data-gallery="shots/02-doane-ribeiro.jpg|shots/02-doane-ribeiro-home.jpg|shots/02-doane-ribeiro-mobile.jpg">
         <img class="project-img" src="shots/02-doane-ribeiro.jpg" alt="Doane Ribeiro — Salão de beleza e terapia capilar" loading="lazy">
         <div class="project-info">
           <div class="project-meta">
@@ -720,7 +738,7 @@ ul { list-style: none; }
         </div>
       </article>
 
-      <article class="project-card" tabindex="0" aria-label="BrigadaPro — Curso de brigada">
+      <article class="project-card" tabindex="0" aria-label="BrigadaPro — Curso de brigada" data-gallery="shots/03-brigadapro.jpg|shots/03-brigadapro-home.jpg|shots/03-brigadapro-mobile.jpg">
         <img class="project-img" src="shots/03-brigadapro.jpg" alt="BrigadaPro — Curso de brigada de incêndio" loading="lazy">
         <div class="project-info">
           <div class="project-meta">
@@ -731,7 +749,7 @@ ul { list-style: none; }
         </div>
       </article>
 
-      <article class="project-card" tabindex="0" aria-label="Bebe Mais — Delivery de bebidas">
+      <article class="project-card" tabindex="0" aria-label="Bebe Mais — Delivery de bebidas" data-gallery="shots/04-bebe-mais.jpg|shots/04-bebe-mais-home.jpg|shots/04-bebe-mais-mobile.jpg">
         <img class="project-img" src="shots/04-bebe-mais.jpg" alt="Bebe Mais — Delivery de bebidas" loading="lazy">
         <div class="project-info">
           <div class="project-meta">
@@ -742,7 +760,7 @@ ul { list-style: none; }
         </div>
       </article>
 
-      <article class="project-card" tabindex="0" aria-label="ClickPassagens — Turismo">
+      <article class="project-card" tabindex="0" aria-label="ClickPassagens — Turismo" data-gallery="shots/05-clickpassagens.jpg|shots/05-clickpassagens-home.jpg|shots/05-clickpassagens-mobile.jpg">
         <img class="project-img" src="shots/05-clickpassagens.jpg" alt="ClickPassagens — Turismo, passagens com milhas" loading="lazy">
         <div class="project-info">
           <div class="project-meta">
@@ -753,7 +771,7 @@ ul { list-style: none; }
         </div>
       </article>
 
-      <article class="project-card" tabindex="0" aria-label="Oxente Car — Concessionária">
+      <article class="project-card" tabindex="0" aria-label="Oxente Car — Concessionária" data-gallery="shots/06-oxente-car.jpg|shots/06-oxente-car-home.jpg|shots/06-oxente-car-mobile.jpg">
         <img class="project-img" src="shots/06-oxente-car.jpg" alt="Oxente Car — Concessionária de veículos" loading="lazy">
         <div class="project-info">
           <div class="project-meta">
@@ -764,7 +782,7 @@ ul { list-style: none; }
         </div>
       </article>
 
-      <article class="project-card" tabindex="0" aria-label="GS Comfort — Marcenaria">
+      <article class="project-card" tabindex="0" aria-label="GS Comfort — Marcenaria" data-gallery="shots/07-gs-comfort.jpg|shots/07-gs-comfort-home.jpg|shots/07-gs-comfort-mobile.jpg">
         <img class="project-img" src="shots/07-gs-comfort.jpg" alt="GS Comfort — Marcenaria e estofados sob medida" loading="lazy">
         <div class="project-info">
           <div class="project-meta">
@@ -775,7 +793,7 @@ ul { list-style: none; }
         </div>
       </article>
 
-      <article class="project-card" tabindex="0" aria-label="O Peixeiro Raiz — SaaS">
+      <article class="project-card" tabindex="0" aria-label="O Peixeiro Raiz — SaaS" data-gallery="shots/08-o-peixeiro-raiz.jpg|shots/08-o-peixeiro-raiz-home.jpg|shots/08-o-peixeiro-raiz-mobile.jpg">
         <img class="project-img" src="shots/08-o-peixeiro-raiz.jpg" alt="O Peixeiro Raiz — SaaS de cálculo de ração para tilápia" loading="lazy">
         <div class="project-info">
           <div class="project-meta">
@@ -786,7 +804,7 @@ ul { list-style: none; }
         </div>
       </article>
 
-      <article class="project-card" tabindex="0" aria-label="ManUp 360 — Programa">
+      <article class="project-card" tabindex="0" aria-label="ManUp 360 — Programa" data-gallery="shots/09-manup-360.jpg|shots/09-manup-360-home.jpg|shots/09-manup-360-mobile.jpg">
         <img class="project-img" src="shots/09-manup-360.jpg" alt="ManUp 360 — Programa de desenvolvimento masculino" loading="lazy">
         <div class="project-info">
           <div class="project-meta">
@@ -797,7 +815,7 @@ ul { list-style: none; }
         </div>
       </article>
 
-      <article class="project-card" tabindex="0" aria-label="Fluentoria — Área do aluno">
+      <article class="project-card" tabindex="0" aria-label="Fluentoria — Área do aluno" data-gallery="shots/10-fluentoria-aluno.jpg|shots/10-fluentoria-lp-home.jpg|shots/10-fluentoria-lp-mobile.jpg">
         <img class="project-img" src="shots/10-fluentoria-aluno.jpg" alt="Fluentoria — Plataforma de bem-estar e meditação guiada" loading="lazy">
         <div class="project-info">
           <div class="project-meta">
@@ -943,6 +961,17 @@ ul { list-style: none; }
   </div>
 </footer>
 
+<!-- Galeria -->
+<div class="shot-modal" id="shotModal" role="dialog" aria-modal="true" aria-labelledby="shotTitle" hidden>
+  <div class="shot-backdrop" data-close></div>
+  <div class="shot-box">
+    <img class="shot-img" id="shotImg" src="" alt="">
+    <button class="shot-close" data-close aria-label="Fechar galeria">✕</button>
+    <button class="shot-prev" id="shotPrev" aria-label="Imagem anterior">‹</button>
+    <button class="shot-next" id="shotNext" aria-label="Próxima imagem">›</button>
+    <div class="shot-meta"><span id="shotTitle"></span><span class="shot-count" id="shotCount"></span></div>
+  </div>
+</div>
 <script>
 const reveals = document.querySelectorAll('.reveal');
 const observer = new IntersectionObserver((entries) => {
@@ -981,6 +1010,46 @@ document.querySelector('.contact-form').addEventListener('submit', function(e) {
   const original = btn.innerHTML;
   btn.innerHTML = 'Enviado! ✓'; btn.style.background = '#22c55e';
   setTimeout(() => { btn.innerHTML = original; btn.style.background = ''; }, 2500);
+});
+/* ─── Galeria dos projetos ─── */
+const shotModal = document.getElementById('shotModal');
+const shotImg = document.getElementById('shotImg');
+const shotTitle = document.getElementById('shotTitle');
+const shotCount = document.getElementById('shotCount');
+let shotList = [], shotIdx = 0, shotReturnFocus = null;
+function renderShot() {
+  shotImg.src = shotList[shotIdx];
+  shotCount.textContent = (shotIdx + 1) + ' / ' + shotList.length;
+}
+function openShots(card) {
+  shotList = card.dataset.gallery.split('|');
+  shotIdx = 0; shotReturnFocus = document.activeElement;
+  shotTitle.textContent = card.getAttribute('aria-label') || '';
+  shotImg.alt = shotTitle.textContent;
+  renderShot();
+  shotModal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  shotModal.querySelector('.shot-close').focus();
+}
+function closeShots() {
+  shotModal.hidden = true;
+  document.body.style.overflow = '';
+  if (shotReturnFocus) shotReturnFocus.focus();
+}
+document.querySelectorAll('[data-gallery]').forEach(card => {
+  card.addEventListener('click', () => openShots(card));
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openShots(card); }
+  });
+});
+document.getElementById('shotPrev').addEventListener('click', e => { e.stopPropagation(); shotIdx = (shotIdx - 1 + shotList.length) % shotList.length; renderShot(); });
+document.getElementById('shotNext').addEventListener('click', e => { e.stopPropagation(); shotIdx = (shotIdx + 1) % shotList.length; renderShot(); });
+shotModal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeShots));
+document.addEventListener('keydown', e => {
+  if (shotModal.hidden) return;
+  if (e.key === 'Escape') closeShots();
+  if (e.key === 'ArrowLeft') document.getElementById('shotPrev').click();
+  if (e.key === 'ArrowRight') document.getElementById('shotNext').click();
 });
 </script>
 </body>
